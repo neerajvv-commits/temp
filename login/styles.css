@@ -1,0 +1,849 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --neon-red: #ff0040;
+    --neon-red-bright: #ff0066;
+    --neon-cyan: #00ffff;
+    --neon-cyan-bright: #66ffff;
+    --dark-bg: #0a0a0a;
+    --darker-bg: #050505;
+    --card-bg: rgba(10, 10, 10, 0.95);
+    --card-border: rgba(255, 0, 64, 0.3);
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --text-dim: #666666;
+    --input-bg: rgba(0, 0, 0, 0.6);
+    --input-border: rgba(255, 0, 64, 0.2);
+    --input-focus: rgba(255, 0, 64, 0.8);
+}
+
+body {
+    font-family: 'Rajdhani', 'Orbitron', monospace;
+    background: var(--darker-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-primary);
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: radial-gradient(ellipse at center, rgba(255, 0, 64, 0.1) 0%, transparent 70%),
+                linear-gradient(180deg, var(--darker-bg) 0%, #0f0a1a 100%);
+    animation: bgPulse 8s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 0, 64, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 64, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gridMove {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(50px, 50px);
+    }
+}
+
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.particles::before,
+.particles::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--neon-red);
+    box-shadow: 
+        100px 200px 0 var(--neon-red),
+        300px 100px 0 var(--neon-cyan),
+        500px 300px 0 var(--neon-red),
+        700px 150px 0 var(--neon-cyan),
+        900px 250px 0 var(--neon-red),
+        200px 400px 0 var(--neon-cyan),
+        400px 500px 0 var(--neon-red),
+        600px 350px 0 var(--neon-cyan),
+        800px 450px 0 var(--neon-red);
+    animation: float 15s ease-in-out infinite;
+    border-radius: 50%;
+}
+
+.particles::after {
+    animation-delay: -7s;
+    box-shadow: 
+        150px 300px 0 var(--neon-cyan),
+        350px 200px 0 var(--neon-red),
+        550px 400px 0 var(--neon-cyan),
+        750px 250px 0 var(--neon-red),
+        950px 350px 0 var(--neon-cyan),
+        250px 500px 0 var(--neon-red),
+        450px 100px 0 var(--neon-cyan),
+        650px 450px 0 var(--neon-red),
+        850px 200px 0 var(--neon-cyan);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(30px, -30px);
+        opacity: 1;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    animation: fadeIn 0.8s ease-out;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.login-wrapper {
+    position: relative;
+}
+
+.login-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 40px;
+    border: 2px solid var(--card-border);
+    box-shadow: 
+        0 0 20px rgba(255, 0, 64, 0.3),
+        0 0 40px rgba(255, 0, 64, 0.1),
+        inset 0 0 20px rgba(255, 0, 64, 0.05);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--neon-red), var(--neon-cyan), var(--neon-red));
+    border-radius: 8px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: borderGlow 3s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    background: linear-gradient(135deg, var(--neon-red) 0%, var(--neon-cyan) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 
+        0 0 20px rgba(255, 0, 64, 0.8),
+        0 0 40px rgba(255, 0, 64, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    animation: logoPulse 2s ease-in-out infinite;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+.logo::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid var(--neon-red);
+    border-radius: 12px;
+    animation: logoRotate 3s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 0 20px rgba(255, 0, 64, 0.8),
+            0 0 40px rgba(255, 0, 64, 0.4),
+            inset 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 
+            0 0 30px rgba(255, 0, 64, 1),
+            0 0 60px rgba(255, 0, 64, 0.6),
+            inset 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+}
+
+@keyframes logoRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.header-text {
+    position: relative;
+}
+
+.glitch {
+    font-family: 'Orbitron', monospace;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--neon-red);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    text-shadow: 
+        0 0 10px var(--neon-red),
+        0 0 20px var(--neon-red),
+        0 0 30px var(--neon-red),
+        0 0 40px var(--neon-red);
+    animation: glitch 3s infinite;
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--neon-cyan);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--neon-red), 2px 2px var(--neon-cyan);
+    animation: glitch-anim2 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitch {
+    0%, 100% {
+        text-shadow: 
+            0 0 10px var(--neon-red),
+            0 0 20px var(--neon-red),
+            0 0 30px var(--neon-red);
+    }
+    25% {
+        text-shadow: 
+            -2px 0 var(--neon-cyan),
+            2px 0 var(--neon-red),
+            0 0 10px var(--neon-red);
+    }
+    50% {
+        text-shadow: 
+            2px 0 var(--neon-cyan),
+            -2px 0 var(--neon-red),
+            0 0 10px var(--neon-red);
+    }
+    75% {
+        text-shadow: 
+            0 0 10px var(--neon-red),
+            0 0 20px var(--neon-red),
+            0 0 30px var(--neon-red);
+    }
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(31px, 9999px, 94px, 0);
+    }
+    20% {
+        clip: rect(54px, 9999px, 66px, 0);
+    }
+    40% {
+        clip: rect(28px, 9999px, 99px, 0);
+    }
+    60% {
+        clip: rect(42px, 9999px, 78px, 0);
+    }
+    80% {
+        clip: rect(30px, 9999px, 87px, 0);
+    }
+    100% {
+        clip: rect(88px, 9999px, 98px, 0);
+    }
+}
+
+@keyframes glitch-anim2 {
+    0% {
+        clip: rect(65px, 9999px, 100px, 0);
+    }
+    20% {
+        clip: rect(79px, 9999px, 85px, 0);
+    }
+    40% {
+        clip: rect(66px, 9999px, 99px, 0);
+    }
+    60% {
+        clip: rect(96px, 9999px, 98px, 0);
+    }
+    80% {
+        clip: rect(58px, 9999px, 77px, 0);
+    }
+    100% {
+        clip: rect(86px, 9999px, 97px, 0);
+    }
+}
+
+.subtitle {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    font-weight: 600;
+    text-shadow: 0 0 10px var(--neon-cyan);
+    margin-bottom: 16px;
+    animation: subtitleFlicker 2s ease-in-out infinite;
+}
+
+@keyframes subtitleFlicker {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.scan-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    margin: 16px auto;
+    width: 80%;
+    box-shadow: 0 0 10px var(--neon-cyan);
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-left: 4px;
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--neon-red);
+    z-index: 1;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 3px var(--neon-red));
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    font-size: 14px;
+    font-family: 'Rajdhani', monospace;
+    border: 2px solid var(--input-border);
+    border-radius: 4px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    outline: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-dim);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--input-focus);
+    background: rgba(0, 0, 0, 0.8);
+    box-shadow: 
+        0 0 10px rgba(255, 0, 64, 0.5),
+        inset 0 0 10px rgba(255, 0, 64, 0.1);
+}
+
+.input-wrapper input:focus + .input-icon,
+.input-wrapper:has(input:focus) .input-icon {
+    color: var(--neon-red-bright);
+    filter: drop-shadow(0 0 8px var(--neon-red));
+    transform: scale(1.1);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--neon-red);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1;
+    filter: drop-shadow(0 0 3px var(--neon-red));
+}
+
+.toggle-password:hover {
+    color: var(--neon-red-bright);
+    filter: drop-shadow(0 0 8px var(--neon-red));
+    transform: scale(1.1);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--neon-red);
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s ease;
+    background: var(--input-bg);
+    box-shadow: 0 0 5px rgba(255, 0, 64, 0.3);
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked + .checkmark {
+    background: var(--neon-red);
+    border-color: var(--neon-red-bright);
+    box-shadow: 0 0 15px rgba(255, 0, 64, 0.8);
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked + .checkmark::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-label {
+    color: var(--text-secondary);
+    font-family: 'Rajdhani', monospace;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.forgot-password {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    font-family: 'Rajdhani', monospace;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.forgot-password:hover {
+    color: var(--neon-cyan-bright);
+    text-shadow: 0 0 10px var(--neon-cyan);
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--neon-red) 0%, var(--neon-red-bright) 100%);
+    color: white;
+    border: 2px solid var(--neon-red);
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 0 20px rgba(255, 0, 64, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.login-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.login-button:hover::before {
+    left: 100%;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 0 30px rgba(255, 0, 64, 1),
+        0 0 60px rgba(255, 0, 64, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+    border-color: var(--neon-red-bright);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.login-button svg {
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 3px white);
+}
+
+.login-button:hover svg {
+    transform: translateX(4px);
+}
+
+.button-text {
+    position: relative;
+    z-index: 1;
+}
+
+.button-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transition: width 0.5s, height 0.5s;
+    border-radius: 50%;
+}
+
+.login-button:hover .button-glow {
+    width: 300px;
+    height: 300px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 8px 0;
+    color: var(--text-dim);
+    font-size: 12px;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--input-border);
+}
+
+.divider span {
+    padding: 0 16px;
+}
+
+.social-login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.social-button {
+    padding: 12px;
+    border: 2px solid var(--input-border);
+    border-radius: 4px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-family: 'Rajdhani', monospace;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.social-button:hover {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+.social-button.google svg {
+    width: 20px;
+    height: 20px;
+}
+
+.social-button.github {
+    color: var(--text-primary);
+}
+
+.signup-link {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    font-family: 'Rajdhani', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.signup-link a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.signup-link a:hover {
+    color: var(--neon-cyan-bright);
+    text-shadow: 0 0 10px var(--neon-cyan);
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .login-card {
+        padding: 32px 24px;
+    }
+    
+    .glitch {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+    
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 4px;
+    }
+    
+    .logo {
+        width: 64px;
+        height: 64px;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .social-login {
+        grid-template-columns: 1fr;
+    }
+    
+    .social-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+    
+    .login-card {
+        padding: 28px 20px;
+    }
+    
+    .glitch {
+        font-size: 20px;
+    }
+}
+
+/* Loading state */
+.login-button.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.login-button.loading svg {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error state */
+.input-wrapper.error input {
+    border-color: var(--neon-red);
+    background: rgba(255, 0, 64, 0.1);
+    box-shadow: 0 0 15px rgba(255, 0, 64, 0.5);
+}
+
+.input-wrapper.error .input-icon {
+    color: var(--neon-red);
+    filter: drop-shadow(0 0 8px var(--neon-red));
+}
+
+/* Success state */
+.input-wrapper.success input {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.input-wrapper.success .input-icon {
+    color: var(--neon-cyan);
+    filter: drop-shadow(0 0 8px var(--neon-cyan));
+}
